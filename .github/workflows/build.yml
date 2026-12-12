@@ -19,7 +19,8 @@ jobs:
           mkdir -p src/RecompSpike/Assets/ref /tmp/refpack
           curl -sL https://api.nuget.org/v3-flatcontainer/netstandard.library.ref/2.1.0/netstandard.library.ref.2.1.0.nupkg -o /tmp/refpack/pkg.zip
           unzip -o -q /tmp/refpack/pkg.zip -d /tmp/refpack/x
-          cp /tmp/refpack/x/build/netstandard2.1/ref/netstandard.dll src/RecompSpike/Assets/ref/netstandard.dll
+          find /tmp/refpack/x -name netstandard.dll
+          cp "$(find /tmp/refpack/x -name netstandard.dll | head -1)" src/RecompSpike/Assets/ref/netstandard.dll
           ls -la src/RecompSpike/Assets/ref/
       - name: Publish APK (arm64, JIT, no trimming/AOT)
         run: >
