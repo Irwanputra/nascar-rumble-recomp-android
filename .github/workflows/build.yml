@@ -1,0 +1,29 @@
+name: Build spike APK
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Install Android workload
+        run: dotnet workload install android
+      - name: Publish APK (arm64, JIT, no trimming/AOT)
+        run: >
+          dotnet publish src/RecompSpike/RecompSpike.csproj
+          -c Release -f net10.0-android -r android-arm64
+          -p:AndroidPackageFormat=apk
+          -o out
+      - name: List output
+        run: ls -la out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: recomp-spike-apk
+          path: out/*.apk
+          if-no-files-found: error
