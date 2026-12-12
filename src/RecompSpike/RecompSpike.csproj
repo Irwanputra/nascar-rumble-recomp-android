@@ -17,8 +17,7 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="4.14.0" />
-    <!-- Reference assembly for on-device Roslyn compile, shipped as an asset. -->
-    <PackageReference Include="NETStandard.Library.Ref" Version="2.1.0" GeneratePathProperty="true" PrivateAssets="all" />
-    <AndroidAsset Include="$(PkgNETStandard_Library_Ref)/build/netstandard2.1/ref/netstandard.dll" Link="Assets/ref/netstandard.dll" />
+    <!-- Reference assembly for on-device Roslyn compile, fetched by CI into Assets/ref/. -->
+    <AndroidAsset Include="Assets/ref/netstandard.dll" Link="Assets/ref/netstandard.dll" Condition="Exists('Assets/ref/netstandard.dll')" />
   </ItemGroup>
 </Project>
